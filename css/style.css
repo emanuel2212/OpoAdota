@@ -351,3 +351,35 @@ footer a:hover {
         grid-template-columns: 1fr;
     }
 }
+.menu-utilizador {
+    position: relative;
+}
+
+.menu-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 150px;
+    padding: 6px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.menu-dropdown.mostrar {
+    display: block;
+}
+
+.menu-dropdown a {
+    display: block;
+    padding: 10px 14px;
+    color: #1a3a33;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.menu-dropdown a:hover {
+    background: #f5f8f6;
+}
