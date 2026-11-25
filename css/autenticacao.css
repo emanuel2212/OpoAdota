@@ -1,0 +1,125 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8f6;
+    color: #1a3a33;
+}
+
+.pagina-autenticacao {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.caixa-autenticacao {
+    background: white;
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
+
+.logotipo {
+    display: inline-block;
+    color: #1717cc;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.caixa-autenticacao h1 {
+    font-size: 29px;
+    color: #19145b;
+    margin-bottom: 12px;
+}
+
+.subtitulo {
+    color: #65716c;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.campo {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce5df;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: #1717cc;
+    box-shadow: 0 0 0 3px rgba(23, 23, 204, 0.08);
+}
+
+.botao-principal {
+    width: 100%;
+    padding: 14px;
+    background: #1717cc;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.botao-principal:hover {
+    background: #1010a8;
+}
+
+.texto-alternativo {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #65716c;
+}
+
+.texto-alternativo a {
+    color: #1717cc;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.voltar-inicio {
+    display: inline-block;
+    margin-top: 22px;
+    color: #65716c;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.mensagem-erro {
+    background: #ffe8e8;
+    color: #b42318;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-align: left;
+}
