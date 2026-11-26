@@ -128,3 +128,31 @@ include __DIR__ . '/includes/header.php';
               <div class="preenchido" id="barra-preenchida" style="width: <?= $percentagem ?>%;"></div>
             </div>
             <p class="doacao-percentagem" id="texto-percentagem"><?= $percentagem ?>% do objetivo atingido</p>
+
+            <form method="post" action="doar.php">
+              <input type="hidden" name="animal_id" value="<?= (int) $animal['id'] ?>">
+
+              <div class="doacao-botoes">
+                <button type="submit" name="valor" value="5">Doar 5€</button>
+                <button type="submit" name="valor" value="10">Doar 10€</button>
+                <button type="submit" name="valor" value="25">Doar 25€</button>
+                <div class="valor-custom">
+                  <label for="valor-personalizado" class="so-leitores">Outro valor (€)</label>
+                  <input type="number" id="valor-personalizado" name="valor_personalizado" placeholder="Outro valor (€)" min="1" max="10000" step="0.01">
+                  <button type="submit" name="valor" value="outro">Doar</button>
+                </div>
+              </div>
+
+              <label class="checkbox-anonimo">
+                <input type="checkbox" id="doacao-anonima" name="anonima" value="1">
+                Quero doar de forma anónima (o meu nome não é mostrado)
+              </label>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+<?php endif; ?>
+  </main>
+
+<?php include __DIR__ . '/includes/footer.php'; ?>
