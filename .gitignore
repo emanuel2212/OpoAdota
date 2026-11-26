@@ -1,0 +1,10 @@
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
+~$*
+
+# Segredos e configuracoes locais (Sessao 04.1 / 08)
+.env
+config.local.php
