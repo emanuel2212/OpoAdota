@@ -92,3 +92,9 @@ VALUES
   (5, 'Nino',   3, 12, 'Braga',             'Pequeno', 'Coelho meigo e sociável, precisa de espaço e de companhia.',                    0, 0, 'https://loremflickr.com/640/480/rabbit?lock=15', 100.00,  25.00),
   (6, 'Filipa', 1, 48, 'Vila Nova de Gaia', 'Médio',   'Cadela energética e muito sociável com crianças e outros animais.',             1, 1, 'https://loremflickr.com/640/480/dog?lock=16', 250.00,  90.00)
 ON DUPLICATE KEY UPDATE `foto` = VALUES(`foto`);
+
+INSERT INTO `perdidos` (`id`, `nome`, `localizacao`, `data_visto`, `contacto`, `foto`) VALUES
+  (1, 'Toto', 'Vila Nova de Gaia', DATE_SUB(CURDATE(), INTERVAL 2 DAY), '912 345 678', 'https://loremflickr.com/640/480/dog?lock=21'),
+  (2, 'Luna', 'Porto (Bonfim)',    DATE_SUB(CURDATE(), INTERVAL 5 DAY), '913 222 111', 'https://loremflickr.com/640/480/cat?lock=22'),
+  (3, 'Piu',  'Matosinhos',        DATE_SUB(CURDATE(), INTERVAL 7 DAY), '916 789 234', 'https://loremflickr.com/640/480/bird?lock=23')
+ON DUPLICATE KEY UPDATE `foto` = VALUES(`foto`);
