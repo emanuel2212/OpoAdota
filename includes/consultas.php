@@ -68,3 +68,19 @@ function inserir_perdido(PDO $ligacao, string $nome, string $local, string $cont
     );
     $consulta->execute([$nome, $local, $contacto, $descricao]);
 }
+
+// Grava a doação e soma-a ao valor angariado (as duas operações em transação)
+function registar_doacao(PDO $ligacao, int $animal_id, float $valor, bool $anonima): void
+{
+    $ligacao->beginTransaction();
+    try {
+        $ligacao->prepare('INSERT INTO doacoes (animal_id, valor, anonima) VALUES (?, ?, ?)')
+                ->execute([$animal_id, $valor, $anonima ? 1 : 0]);
+        $ligacao->prepare('UPDATE animais SET angariado = angariado + ? WHERE id = ?')
+                ->execute([$valor, $animal_id]);
+        $ligacao->commit();
+    } catch (PDOException $erro) {
+        $ligacao->rollBack();
+        throw $erro;
+    }
+}
