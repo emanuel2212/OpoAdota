@@ -22,3 +22,6 @@ if ($id > 0 && $valor >= 1 && $valor <= 10000 && procurar_animal($ligacao, $id) 
     registar_doacao($ligacao, $id, round($valor, 2), $anonima);
     $estado = 'ok';
 }
+
+header('Location: animal.php?id=' . $id . '&doacao=' . $estado . '#doacao');
+exit;
