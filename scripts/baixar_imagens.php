@@ -10,3 +10,10 @@
 //   outros -> loremflickr.com (fotos Creative Commons do Flickr)
 // As fotos são aleatórias: para usar a foto do animal verdadeiro, substitui o
 // ficheiro pelo teu, mantendo o mesmo nome (ex.: img/animais/bolota.jpg).
+
+$forcar = in_array('--forcar', $argv ?? [], true);
+$raiz = dirname(__DIR__);
+
+$contexto = stream_context_create([
+    'http' => ['header' => "User-Agent: OpoAdota-ISPGAYA/1.0\r\n", 'timeout' => 20, 'follow_location' => 1],
+]);
