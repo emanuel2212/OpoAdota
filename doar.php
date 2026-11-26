@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/helpers.php';
+require_once __DIR__ . '/includes/database.php';
+require_once __DIR__ . '/includes/consultas.php';
+
+// Só aceita pedidos POST vindos da caixa de doação de animal.php
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header('Location: adotar.php');
+    exit;
+}
