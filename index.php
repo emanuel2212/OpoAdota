@@ -35,3 +35,20 @@ include __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
       </div>
     </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Últimos Animais Perdidos</h2>
+      </div>
+
+      <div class="perdidos-grid">
+<?php foreach ($ultimos_perdidos as $perdido): ?>
+<?php include __DIR__ . '/includes/card-perdido.php'; ?>
+<?php endforeach; ?>
+      </div>
+    </section>
+
+  </main>
+
+<?php $scripts_rodape = "\n  <script src=\"js/main.js\" defer></script>\n"; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>
