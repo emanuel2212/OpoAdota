@@ -28,3 +28,20 @@ function formatar_idade(int $meses): string
     $anos = intdiv($meses, 12);
     return $anos . ($anos === 1 ? ' ano' : ' anos');
 }
+
+// "2026-11-23" -> "há 2 dias" / "há 1 semana"
+function tempo_decorrido(string $data): string
+{
+    $dias = (int) floor((time() - strtotime($data)) / 86400);
+    if ($dias <= 0) {
+        return 'hoje';
+    }
+    if ($dias === 1) {
+        return 'há 1 dia';
+    }
+    if ($dias < 7) {
+        return 'há ' . $dias . ' dias';
+    }
+    $semanas = intdiv($dias, 7);
+    return 'há ' . $semanas . ($semanas === 1 ? ' semana' : ' semanas');
+}
