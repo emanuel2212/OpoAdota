@@ -42,3 +42,14 @@ CREATE TABLE IF NOT EXISTS `animais` (
   `criado_em`     DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`especie_id`) REFERENCES `especies`(`id`)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `perdidos` (
+  `id`          INT AUTO_INCREMENT PRIMARY KEY,
+  `nome`        VARCHAR(80)  NOT NULL,
+  `localizacao` VARCHAR(80)  NOT NULL,
+  `data_visto`  DATE         NOT NULL,
+  `contacto`    VARCHAR(120) NOT NULL,
+  `descricao`   TEXT         NULL,
+  `foto`        VARCHAR(255) NULL,
+  `criado_em`   DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
