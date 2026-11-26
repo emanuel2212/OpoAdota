@@ -19,3 +19,16 @@ function normalizar_animal(array $a): array
     $a['angariado'] = (float) $a['angariado'];
     return $a;
 }
+
+function listar_animais(PDO $ligacao, ?int $limite = null): array
+{
+    $sql = SQL_ANIMAIS . ' ORDER BY a.id ASC';
+    if ($limite !== null) {
+        $sql .= ' LIMIT ' . (int) $limite;
+    }
+    $animais = [];
+    foreach ($ligacao->query($sql)->fetchAll(PDO::FETCH_ASSOC) as $linha) {
+        $animais[] = normalizar_animal($linha);
+    }
+    return $animais;
+}
