@@ -9,3 +9,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: adotar.php');
     exit;
 }
+
+$id = (int) ($_POST['animal_id'] ?? 0);
+$opcao = $_POST['valor'] ?? '';
+$valor = $opcao === 'outro'
+    ? (float) str_replace(',', '.', (string) ($_POST['valor_personalizado'] ?? '0'))
+    : (float) $opcao;
+$anonima = isset($_POST['anonima']);
