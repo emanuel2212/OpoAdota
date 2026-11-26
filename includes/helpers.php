@@ -53,3 +53,12 @@ function contacto_valido(string $contacto): bool
     return filter_var($contacto, FILTER_VALIDATE_EMAIL) !== false
         || preg_match('/^(\+351)?[239][0-9]{8}$/', $digitos) === 1;
 }
+
+// Devolve a foto do animal ou, se o ficheiro não existir, uma imagem por defeito
+function foto_ou_padrao(?string $foto, string $padrao = 'img/perdidos/perdido1.jpg'): string
+{
+    if ($foto !== null && $foto !== '' && is_file(__DIR__ . '/../' . $foto)) {
+        return $foto;
+    }
+    return $padrao;
+}
