@@ -64,3 +64,13 @@ CREATE TABLE IF NOT EXISTS `pedidos_adocao` (
   `criado_em` DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`animal_id`) REFERENCES `animais`(`id`)
 ) ENGINE=InnoDB;
+
+-- Caixa de doação (animal.php)
+CREATE TABLE IF NOT EXISTS `doacoes` (
+  `id`        INT AUTO_INCREMENT PRIMARY KEY,
+  `animal_id` INT           NOT NULL,
+  `valor`     DECIMAL(10,2) NOT NULL,
+  `anonima`   BOOLEAN       NOT NULL DEFAULT 0,
+  `criado_em` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`animal_id`) REFERENCES `animais`(`id`)
+) ENGINE=InnoDB;
