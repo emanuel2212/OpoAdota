@@ -37,3 +37,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+include __DIR__ . '/includes/header.php';
+?>
+
+  <main>
+    <section>
+      <div class="section-head">
+        <h2>Animais Perdidos</h2>
+      </div>
+
+      <div class="perdidos-grid">
+<?php foreach ($perdidos as $perdido): ?>
+<?php include __DIR__ . '/includes/card-perdido.php'; ?>
+<?php endforeach; ?>
+      </div>
+    </section>
