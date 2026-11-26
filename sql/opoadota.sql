@@ -74,3 +74,10 @@ CREATE TABLE IF NOT EXISTS `doacoes` (
   `criado_em` DATETIME DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`animal_id`) REFERENCES `animais`(`id`)
 ) ENGINE=InnoDB;
+
+-- 3. Dados iniciais (podes voltar a importar o script: atualiza as fotos sem duplicar linhas)
+INSERT INTO `especies` (`id`, `nome`, `classe`) VALUES
+  (1, 'Cão',    'cao'),
+  (2, 'Gato',   'gato'),
+  (3, 'Coelho', 'outro')
+ON DUPLICATE KEY UPDATE `nome` = VALUES(`nome`), `classe` = VALUES(`classe`);
