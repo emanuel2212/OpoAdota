@@ -40,3 +40,14 @@ function procurar_animal(PDO $ligacao, int $id): ?array
     $linha = $consulta->fetch(PDO::FETCH_ASSOC);
     return $linha ? normalizar_animal($linha) : null;
 }
+
+function listar_perdidos(PDO $ligacao, ?int $limite = null): array
+{
+    $sql = 'SELECT id, nome, localizacao AS local, data_visto, contacto, foto
+            FROM perdidos
+            ORDER BY data_visto DESC, id DESC';
+    if ($limite !== null) {
+        $sql .= ' LIMIT ' . (int) $limite;
+    }
+    return $ligacao->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+}
