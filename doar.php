@@ -16,3 +16,9 @@ $valor = $opcao === 'outro'
     ? (float) str_replace(',', '.', (string) ($_POST['valor_personalizado'] ?? '0'))
     : (float) $opcao;
 $anonima = isset($_POST['anonima']);
+
+$estado = 'erro';
+if ($id > 0 && $valor >= 1 && $valor <= 10000 && procurar_animal($ligacao, $id) !== null) {
+    registar_doacao($ligacao, $id, round($valor, 2), $anonima);
+    $estado = 'ok';
+}
