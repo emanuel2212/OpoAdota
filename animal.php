@@ -92,3 +92,19 @@ include __DIR__ . '/includes/header.php';
             </ul>
           </div>
 <?php endif; ?>
+
+          <form class="form-contacto" method="post" action="animal.php?id=<?= (int) $animal['id'] ?>">
+            <div>
+              <label for="nome">O teu nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Nome completo" value="<?= e($nome) ?>" required>
+            </div>
+            <div>
+              <label for="contacto">Contacto</label>
+              <input type="text" id="contacto" name="contacto" placeholder="Telefone ou email" value="<?= e($contacto) ?>" required>
+            </div>
+            <div>
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="4" placeholder="Fala-nos um pouco sobre a tua casa e rotina..." required><?= e($mensagem) ?></textarea>
+            </div>
+            <button type="submit" class="btn-principal">Quero Adotar <?= e($animal['nome']) ?></button>
+          </form>
