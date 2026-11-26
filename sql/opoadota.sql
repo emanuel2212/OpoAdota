@@ -25,3 +25,20 @@ CREATE TABLE IF NOT EXISTS `especies` (
   `nome`  VARCHAR(40) NOT NULL UNIQUE,
   `classe` VARCHAR(10) NOT NULL DEFAULT 'outro'   -- cao | gato | outro (filtro CSS)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS `animais` (
+  `id`            INT AUTO_INCREMENT PRIMARY KEY,
+  `nome`          VARCHAR(80)  NOT NULL,
+  `especie_id`    INT          NOT NULL,
+  `idade_meses`   INT          NOT NULL DEFAULT 0,
+  `localizacao`   VARCHAR(80)  NOT NULL,
+  `porte`         VARCHAR(20)  NULL,
+  `descricao`     TEXT         NULL,
+  `vacinado`      BOOLEAN      NOT NULL DEFAULT 0,
+  `esterilizado`  BOOLEAN      NOT NULL DEFAULT 0,
+  `foto`          VARCHAR(255) NULL,
+  `objetivo`      DECIMAL(10,2) NOT NULL DEFAULT 300.00,
+  `angariado`     DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `criado_em`     DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`especie_id`) REFERENCES `especies`(`id`)
+) ENGINE=InnoDB;
