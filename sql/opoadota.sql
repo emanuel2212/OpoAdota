@@ -18,3 +18,10 @@ CREATE TABLE IF NOT EXISTS `utilizadores` (
   `palavra_passe` VARCHAR(255) NOT NULL,   -- hash (password_hash), nunca texto simples
   `criado_em`     DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
+
+-- Catálogo mestre de espécies (1) -> animais (N)
+CREATE TABLE IF NOT EXISTS `especies` (
+  `id`    INT AUTO_INCREMENT PRIMARY KEY,
+  `nome`  VARCHAR(40) NOT NULL UNIQUE,
+  `classe` VARCHAR(10) NOT NULL DEFAULT 'outro'   -- cao | gato | outro (filtro CSS)
+) ENGINE=InnoDB;
