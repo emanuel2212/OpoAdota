@@ -45,3 +45,11 @@ function tempo_decorrido(string $data): string
     $semanas = intdiv($dias, 7);
     return 'há ' . $semanas . ($semanas === 1 ? ' semana' : ' semanas');
 }
+
+// Contacto válido = e-mail ou telefone português (9 dígitos)
+function contacto_valido(string $contacto): bool
+{
+    $digitos = preg_replace('/\s+/', '', $contacto);
+    return filter_var($contacto, FILTER_VALIDATE_EMAIL) !== false
+        || preg_match('/^(\+351)?[239][0-9]{8}$/', $digitos) === 1;
+}
