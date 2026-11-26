@@ -53,3 +53,14 @@ CREATE TABLE IF NOT EXISTS `perdidos` (
   `foto`        VARCHAR(255) NULL,
   `criado_em`   DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
+
+-- Formulário "Quero Adotar" (animal.php)
+CREATE TABLE IF NOT EXISTS `pedidos_adocao` (
+  `id`        INT AUTO_INCREMENT PRIMARY KEY,
+  `animal_id` INT          NOT NULL,
+  `nome`      VARCHAR(120) NOT NULL,
+  `contacto`  VARCHAR(120) NOT NULL,
+  `mensagem`  TEXT         NOT NULL,
+  `criado_em` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`animal_id`) REFERENCES `animais`(`id`)
+) ENGINE=InnoDB;
