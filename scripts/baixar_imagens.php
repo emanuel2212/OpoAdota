@@ -23,3 +23,8 @@ function url_cao(): ?string {
     $json = @file_get_contents('https://dog.ceo/api/breeds/image/random', false, $contexto);
     return $json ? (json_decode($json, true)['message'] ?? null) : null;
 }
+function url_gato(): ?string {
+    global $contexto;
+    $json = @file_get_contents('https://api.thecatapi.com/v1/images/search', false, $contexto);
+    return $json ? (json_decode($json, true)[0]['url'] ?? null) : null;
+}
