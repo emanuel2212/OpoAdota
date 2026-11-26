@@ -23,3 +23,15 @@ include __DIR__ . '/includes/header.php';
       <a href="perdidos.php#reportar" class="btn-secundario">Reportar Animal Perdido</a>
     </div>
   </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Destaques para Adoção</h2>
+      </div>
+
+      <div class="animais-grid">
+<?php foreach ($destaques as $animal): ?>
+<?php include __DIR__ . '/includes/card-animal.php'; ?>
+<?php endforeach; ?>
+      </div>
+    </section>
