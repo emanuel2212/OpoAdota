@@ -15,3 +15,32 @@ if ($animal === null) {
 } else {
     $titulo = SITE_NOME . ' | ' . $animal['nome'];
 }
+
+// Validação no servidor do pedido de adoção (POST)
+$doacao = $_GET['doacao'] ?? '';
+$erros = [];
+$sucesso = false;
+$nome = '';
+$contacto = '';
+$mensagem = '';
+
+if ($animal !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nome = limpar($_POST['nome'] ?? '');
+    $contacto = limpar($_POST['contacto'] ?? '');
+    $mensagem = limpar($_POST['mensagem'] ?? '');
+
+    if (empty($nome)) {
+        $erros[] = 'Indica o teu nome.';
+    }
+    if (empty($contacto) || !contacto_valido($contacto)) {
+        $erros[] = 'Indica um e-mail ou telefone válido.';
+    }
+    if (empty($mensagem)) {
+        $erros[] = 'Escreve uma pequena mensagem.';
+    }
+    if (count($erros) === 0) {
+        inserir_pedido_adocao($ligacao, $animal['id'], $nome, $contacto, $mensagem);
+        $sucesso = true;
+        $nome = $contacto = $mensagem = '';
+    }
+}
