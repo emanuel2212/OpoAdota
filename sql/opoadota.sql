@@ -113,3 +113,8 @@ FROM animais a
 JOIN especies e ON e.id = a.especie_id
 WHERE e.classe = 'cao'
 ORDER BY a.nome ASC;
+
+-- Perdidos mais recentes primeiro
+SELECT id, nome, localizacao, data_visto
+FROM perdidos
+ORDER BY data_visto DESC;
