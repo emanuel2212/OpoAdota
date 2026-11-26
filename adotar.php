@@ -17,3 +17,16 @@ include __DIR__ . '/includes/header.php';
       <div class="section-head">
         <h2>Animais Disponíveis para Adoção</h2>
       </div>
+
+      <!-- Filtro por espécie, feito só com HTML/CSS (radio + :checked) -->
+      <input type="radio" name="filtro" id="filtro-todos" checked>
+      <input type="radio" name="filtro" id="filtro-caes">
+      <input type="radio" name="filtro" id="filtro-gatos">
+      <input type="radio" name="filtro" id="filtro-outros">
+
+      <div class="filtros">
+        <label for="filtro-todos">Todos</label>
+        <label for="filtro-caes">Cães</label>
+        <label for="filtro-gatos">Gatos</label>
+        <label for="filtro-outros">Outros</label>
+      </div>
