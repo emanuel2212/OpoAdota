@@ -118,3 +118,12 @@ ORDER BY a.nome ASC;
 SELECT id, nome, localizacao, data_visto
 FROM perdidos
 ORDER BY data_visto DESC;
+
+-- Animais que ainda não atingiram o objetivo de doações
+SELECT id, nome, objetivo, angariado
+FROM animais
+WHERE angariado < objetivo
+ORDER BY (objetivo - angariado) DESC;
+
+-- Exemplo de UPDATE (sempre com WHERE!)
+-- UPDATE animais SET angariado = angariado + 10.00 WHERE id = 1;
