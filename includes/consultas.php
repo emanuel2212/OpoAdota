@@ -51,3 +51,11 @@ function listar_perdidos(PDO $ligacao, ?int $limite = null): array
     }
     return $ligacao->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function inserir_pedido_adocao(PDO $ligacao, int $animal_id, string $nome, string $contacto, string $mensagem): void
+{
+    $consulta = $ligacao->prepare(
+        'INSERT INTO pedidos_adocao (animal_id, nome, contacto, mensagem) VALUES (?, ?, ?, ?)'
+    );
+    $consulta->execute([$animal_id, $nome, $contacto, $mensagem]);
+}
