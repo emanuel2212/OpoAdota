@@ -7,3 +7,15 @@ const SQL_ANIMAIS = 'SELECT a.id, a.nome, e.nome AS especie, e.classe, a.idade_m
                             a.esterilizado, a.foto, a.objetivo, a.angariado
                      FROM animais a
                      JOIN especies e ON e.id = a.especie_id';
+
+// Converte os tipos vindos do MySQL (tudo texto) para int/bool/float
+function normalizar_animal(array $a): array
+{
+    $a['id'] = (int) $a['id'];
+    $a['idade_meses'] = (int) $a['idade_meses'];
+    $a['vacinado'] = (bool) $a['vacinado'];
+    $a['esterilizado'] = (bool) $a['esterilizado'];
+    $a['objetivo'] = (float) $a['objetivo'];
+    $a['angariado'] = (float) $a['angariado'];
+    return $a;
+}
