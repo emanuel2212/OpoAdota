@@ -44,3 +44,15 @@ if ($animal !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $nome = $contacto = $mensagem = '';
     }
 }
+
+include __DIR__ . '/includes/header.php';
+?>
+
+  <main>
+<?php if ($animal === null): ?>
+    <section>
+      <div class="section-head">
+        <h2>Animal não encontrado</h2>
+      </div>
+      <p>Este animal já não está disponível. <a href="adotar.php">Ver todos os animais para adoção →</a></p>
+    </section>
