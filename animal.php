@@ -79,3 +79,16 @@ include __DIR__ . '/includes/header.php';
             <li><strong>Vacinado:</strong> <?= $animal['vacinado'] ? 'Sim' : 'Não' ?></li>
             <li><strong>Esterilizado:</strong> <?= $animal['esterilizado'] ? 'Sim' : 'Não' ?></li>
           </ul>
+
+<?php if ($sucesso): ?>
+          <p class="aviso aviso-ok" role="status">Pedido enviado! Entraremos em contacto contigo em breve.</p>
+<?php endif; ?>
+<?php if (count($erros) > 0): ?>
+          <div class="aviso aviso-erro" role="alert">
+            <ul>
+<?php foreach ($erros as $erro): ?>
+              <li><?= e($erro) ?></li>
+<?php endforeach; ?>
+            </ul>
+          </div>
+<?php endif; ?>
