@@ -53,3 +53,21 @@ include __DIR__ . '/includes/header.php';
 <?php endforeach; ?>
       </div>
     </section>
+
+    <section id="reportar">
+      <div class="section-head">
+        <h2>Reportar um Animal Perdido</h2>
+      </div>
+
+<?php if ($sucesso): ?>
+      <p class="aviso aviso-ok" role="status">Anúncio recebido! Obrigado por ajudar.</p>
+<?php endif; ?>
+<?php if (count($erros) > 0): ?>
+      <div class="aviso aviso-erro" role="alert">
+        <ul>
+<?php foreach ($erros as $erro): ?>
+          <li><?= e($erro) ?></li>
+<?php endforeach; ?>
+        </ul>
+      </div>
+<?php endif; ?>
