@@ -28,3 +28,6 @@ function url_gato(): ?string {
     $json = @file_get_contents('https://api.thecatapi.com/v1/images/search', false, $contexto);
     return $json ? (json_decode($json, true)[0]['url'] ?? null) : null;
 }
+function url_outro(string $palavra): string {
+    return 'https://loremflickr.com/640/480/' . $palavra . '?lock=' . random_int(1, 99999);
+}
