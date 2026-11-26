@@ -30,3 +30,16 @@ include __DIR__ . '/includes/header.php';
         <label for="filtro-gatos">Gatos</label>
         <label for="filtro-outros">Outros</label>
       </div>
+
+      <div class="animais-grid">
+<?php foreach ($animais as $animal): ?>
+<?php include __DIR__ . '/includes/card-animal.php'; ?>
+<?php endforeach; ?>
+      </div>
+<?php if (count($animais) === 0): ?>
+      <p>Neste momento não há animais disponíveis para adoção.</p>
+<?php endif; ?>
+    </section>
+  </main>
+
+<?php include __DIR__ . '/includes/footer.php'; ?>
