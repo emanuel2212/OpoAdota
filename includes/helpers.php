@@ -12,3 +12,9 @@ function limpar($valor): string
 {
     return trim((string) ($valor ?? ''));
 }
+
+// Atalho para escapar texto na saída HTML
+function e($valor): string
+{
+    return htmlspecialchars((string) $valor);
+}
