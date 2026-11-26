@@ -383,3 +383,17 @@ footer a:hover {
 .menu-dropdown a:hover {
     background: #f5f8f6;
 }
+/* ---- Mensagens de validação dos formulários (Sessão 08) ---- */
+.aviso {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+.aviso ul { margin: 0; padding-left: 1.2rem; }
+.aviso-ok   { background: #e8f6ec; border-color: #2e7d32; color: #1b5e20; }
+.aviso-erro { background: #fdecea; border-color: #c62828; color: #8e1c1c; }
+
+.foto-grande img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+.so-leitores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
