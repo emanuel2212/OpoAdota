@@ -9,3 +9,12 @@ CREATE DATABASE IF NOT EXISTS `opo_adota`
 USE `opo_adota`;
 
 -- 2. Tabelas (ordem: primeiro as independentes, depois as que têm FK)
+
+-- Contas de utilizador (usadas por login.php e registar.php)
+CREATE TABLE IF NOT EXISTS `utilizadores` (
+  `id`            INT AUTO_INCREMENT PRIMARY KEY,
+  `nome`          VARCHAR(120) NOT NULL,
+  `email`         VARCHAR(150) NOT NULL UNIQUE,
+  `palavra_passe` VARCHAR(255) NOT NULL,   -- hash (password_hash), nunca texto simples
+  `criado_em`     DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
