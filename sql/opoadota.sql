@@ -106,3 +106,10 @@ SELECT a.id, a.nome, e.nome AS especie, a.idade_meses, a.localizacao
 FROM animais a
 JOIN especies e ON e.id = a.especie_id
 ORDER BY a.idade_meses ASC;
+
+-- Só cães
+SELECT a.id, a.nome, a.localizacao
+FROM animais a
+JOIN especies e ON e.id = a.especie_id
+WHERE e.classe = 'cao'
+ORDER BY a.nome ASC;
