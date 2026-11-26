@@ -81,3 +81,14 @@ INSERT INTO `especies` (`id`, `nome`, `classe`) VALUES
   (2, 'Gato',   'gato'),
   (3, 'Coelho', 'outro')
 ON DUPLICATE KEY UPDATE `nome` = VALUES(`nome`), `classe` = VALUES(`classe`);
+
+INSERT INTO `animais`
+  (`id`, `nome`, `especie_id`, `idade_meses`, `localizacao`, `porte`, `descricao`, `vacinado`, `esterilizado`, `foto`, `objetivo`, `angariado`)
+VALUES
+  (1, 'Bolota', 1, 24, 'Porto',             'Médio',   'Cão simpático e brincalhão, à procura de uma família com espaço para correr.',   1, 1, 'https://loremflickr.com/640/480/dog?lock=11', 300.00, 120.00),
+  (2, 'Mimi',   2,  8, 'Gaia',              'Pequeno', 'Gatinha curiosa e carinhosa, ideal para apartamento.',                          1, 0, 'https://loremflickr.com/640/480/cat?lock=12', 150.00,  40.00),
+  (3, 'Rex',    1, 60, 'Matosinhos',        'Grande',  'Cão calmo e leal, ótimo companheiro para passeios longos.',                     1, 1, 'https://loremflickr.com/640/480/dog?lock=13', 300.00, 210.00),
+  (4, 'Simba',  2, 36, 'Vila do Conde',     'Médio',   'Gato independente e tranquilo, gosta de sol e de colo.',                        1, 1, 'https://loremflickr.com/640/480/cat?lock=14', 200.00,   0.00),
+  (5, 'Nino',   3, 12, 'Braga',             'Pequeno', 'Coelho meigo e sociável, precisa de espaço e de companhia.',                    0, 0, 'https://loremflickr.com/640/480/rabbit?lock=15', 100.00,  25.00),
+  (6, 'Filipa', 1, 48, 'Vila Nova de Gaia', 'Médio',   'Cadela energética e muito sociável com crianças e outros animais.',             1, 1, 'https://loremflickr.com/640/480/dog?lock=16', 250.00,  90.00)
+ON DUPLICATE KEY UPDATE `foto` = VALUES(`foto`);
