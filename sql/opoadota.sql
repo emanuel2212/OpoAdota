@@ -98,3 +98,11 @@ INSERT INTO `perdidos` (`id`, `nome`, `localizacao`, `data_visto`, `contacto`, `
   (2, 'Luna', 'Porto (Bonfim)',    DATE_SUB(CURDATE(), INTERVAL 5 DAY), '913 222 111', 'https://loremflickr.com/640/480/cat?lock=22'),
   (3, 'Piu',  'Matosinhos',        DATE_SUB(CURDATE(), INTERVAL 7 DAY), '916 789 234', 'https://loremflickr.com/640/480/bird?lock=23')
 ON DUPLICATE KEY UPDATE `foto` = VALUES(`foto`);
+
+-- 4. Consultas de exemplo (SELECT com colunas explícitas, WHERE e ORDER BY)
+
+-- Animais disponíveis, do mais novo para o mais velho
+SELECT a.id, a.nome, e.nome AS especie, a.idade_meses, a.localizacao
+FROM animais a
+JOIN especies e ON e.id = a.especie_id
+ORDER BY a.idade_meses ASC;
