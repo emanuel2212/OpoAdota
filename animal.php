@@ -56,3 +56,26 @@ include __DIR__ . '/includes/header.php';
       </div>
       <p>Este animal já não está disponível. <a href="adotar.php">Ver todos os animais para adoção →</a></p>
     </section>
+<?php else:
+    $percentagem = $animal['objetivo'] > 0
+        ? min(100, (int) round($animal['angariado'] / $animal['objetivo'] * 100))
+        : 0;
+?>
+    <section>
+      <div class="animal-detalhe">
+        <div class="foto-grande">
+          <img src="<?= e(foto_ou_padrao($animal['foto'])) ?>" alt="Foto de <?= e($animal['nome']) ?>">
+        </div>
+
+        <div>
+          <h1><?= e($animal['nome']) ?></h1>
+          <p><?= e($animal['descricao']) ?></p>
+
+          <ul class="ficha">
+            <li><strong>Espécie:</strong> <?= e($animal['especie']) ?></li>
+            <li><strong>Idade:</strong> <?= e(formatar_idade($animal['idade_meses'])) ?></li>
+            <li><strong>Localização:</strong> <?= e($animal['local']) ?></li>
+            <li><strong>Porte:</strong> <?= e($animal['porte']) ?></li>
+            <li><strong>Vacinado:</strong> <?= $animal['vacinado'] ? 'Sim' : 'Não' ?></li>
+            <li><strong>Esterilizado:</strong> <?= $animal['esterilizado'] ? 'Sim' : 'Não' ?></li>
+          </ul>
