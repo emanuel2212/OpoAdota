@@ -4,7 +4,7 @@
     <p>
       <a href="adotar.php">Adotar</a> ·
       <a href="perdidos.php">Animais Perdidos</a> ·
-      <a href="sobre.php">Sobre Nós</a> ·
+      <a href="sobre.php">Sobre Nós</a>
     </p>
     <p>&copy; <?= date('Y') ?> OPO Adota — Projeto académico ISPGAYA | CTeSP TPSI</p>
   </footer>
