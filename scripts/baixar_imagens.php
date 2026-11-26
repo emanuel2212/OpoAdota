@@ -17,3 +17,9 @@ $raiz = dirname(__DIR__);
 $contexto = stream_context_create([
     'http' => ['header' => "User-Agent: OpoAdota-ISPGAYA/1.0\r\n", 'timeout' => 20, 'follow_location' => 1],
 ]);
+
+function url_cao(): ?string {
+    global $contexto;
+    $json = @file_get_contents('https://dog.ceo/api/breeds/image/random', false, $contexto);
+    return $json ? (json_decode($json, true)['message'] ?? null) : null;
+}
