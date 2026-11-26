@@ -50,3 +50,24 @@ foreach (['img/animais', 'img/perdidos'] as $pasta) {
         mkdir("$raiz/$pasta", 0777, true);
     }
 }
+
+foreach ($fotos as $ficheiro => $tipo) {
+    $destino = "$raiz/$ficheiro";
+    if (is_file($destino) && !$forcar) {
+        echo "já existe: $ficheiro\n";
+        continue;
+    }
+    $url = match ($tipo) {
+        'cao'   => url_cao(),
+        'gato'  => url_gato(),
+        default => url_outro($tipo),
+    };
+    $dados = $url ? @file_get_contents($url, false, $contexto) : false;
+    if ($dados === false || strlen($dados) < 2000) {
+        echo "FALHOU:   $ficheiro (sem ligação à internet ou fonte indisponível)\n";
+        continue;
+    }
+    file_put_contents($destino, $dados);
+    echo "descarregada: $ficheiro\n";
+}
+echo "Concluído.\n";
