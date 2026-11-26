@@ -6,3 +6,9 @@ function sanitizar($valor): string
 {
     return htmlspecialchars(trim((string) ($valor ?? '')));
 }
+
+// Só aparara espaços (para gravar na BD). O escape faz-se na saída, com e().
+function limpar($valor): string
+{
+    return trim((string) ($valor ?? ''));
+}
