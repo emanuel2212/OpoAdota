@@ -1,0 +1,9 @@
+<?php
+// Acesso à base de dados com PDO e consultas preparadas (SQL em sql/opoadota.sql).
+// Todas as funções recebem a ligação ($ligacao, criada em includes/database.php).
+
+const SQL_ANIMAIS = 'SELECT a.id, a.nome, e.nome AS especie, e.classe, a.idade_meses,
+                            a.localizacao AS local, a.porte, a.descricao, a.vacinado,
+                            a.esterilizado, a.foto, a.objetivo, a.angariado
+                     FROM animais a
+                     JOIN especies e ON e.id = a.especie_id';
