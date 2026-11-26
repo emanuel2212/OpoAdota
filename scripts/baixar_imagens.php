@@ -44,3 +44,9 @@ $fotos = [
     'img/perdidos/luna.jpg'  => 'gato',
     'img/perdidos/piu.jpg'   => 'bird',
 ];
+
+foreach (['img/animais', 'img/perdidos'] as $pasta) {
+    if (!is_dir("$raiz/$pasta")) {
+        mkdir("$raiz/$pasta", 0777, true);
+    }
+}
