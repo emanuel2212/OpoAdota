@@ -71,3 +71,27 @@ include __DIR__ . '/includes/header.php';
         </ul>
       </div>
 <?php endif; ?>
+
+      <form class="form-contacto" method="post" action="perdidos.php#reportar">
+        <div>
+          <label for="nome-animal">Nome do animal</label>
+          <input type="text" id="nome-animal" name="nome_animal" placeholder="Ex: Toto" value="<?= e($campos['nome_animal']) ?>" required>
+        </div>
+        <div>
+          <label for="local">Última localização vista</label>
+          <input type="text" id="local" name="local" placeholder="Ex: Vila Nova de Gaia" value="<?= e($campos['local']) ?>" required>
+        </div>
+        <div>
+          <label for="contacto">O teu contacto</label>
+          <input type="text" id="contacto" name="contacto" placeholder="Telefone ou email" value="<?= e($campos['contacto']) ?>" required>
+        </div>
+        <div>
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" name="descricao" rows="4" placeholder="Raça, cor, sinais particulares..."><?= e($campos['descricao']) ?></textarea>
+        </div>
+        <button type="submit" class="btn-principal">Publicar Anúncio</button>
+      </form>
+    </section>
+  </main>
+
+<?php include __DIR__ . '/includes/footer.php'; ?>
