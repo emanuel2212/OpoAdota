@@ -59,3 +59,12 @@ function inserir_pedido_adocao(PDO $ligacao, int $animal_id, string $nome, strin
     );
     $consulta->execute([$animal_id, $nome, $contacto, $mensagem]);
 }
+
+function inserir_perdido(PDO $ligacao, string $nome, string $local, string $contacto, string $descricao): void
+{
+    $consulta = $ligacao->prepare(
+        'INSERT INTO perdidos (nome, localizacao, data_visto, contacto, descricao)
+         VALUES (?, ?, CURRENT_DATE, ?, ?)'
+    );
+    $consulta->execute([$nome, $local, $contacto, $descricao]);
+}
