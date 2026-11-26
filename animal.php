@@ -108,3 +108,23 @@ include __DIR__ . '/includes/header.php';
             </div>
             <button type="submit" class="btn-principal">Quero Adotar <?= e($animal['nome']) ?></button>
           </form>
+
+          <!-- Caixa de doação: grava em doar.php (tabela doacoes) -->
+          <div class="doacao-box" id="doacao">
+            <h3>Ajuda a cobrir os cuidados de <?= e($animal['nome']) ?></h3>
+
+<?php if ($doacao === 'ok'): ?>
+            <p class="aviso aviso-ok" role="status">Obrigado pela tua doação!</p>
+<?php elseif ($doacao === 'erro'): ?>
+            <p class="aviso aviso-erro" role="alert">Não foi possível registar a doação. Indica um valor entre 1€ e 10000€.</p>
+<?php endif; ?>
+
+            <div class="doacao-valores">
+              <span class="angariado" id="valor-angariado"><?= number_format($animal['angariado'], 0, ',', ' ') ?>€ angariados</span>
+              <span class="objetivo" id="valor-objetivo">de <?= number_format($animal['objetivo'], 0, ',', ' ') ?>€</span>
+            </div>
+
+            <div class="barra-progresso">
+              <div class="preenchido" id="barra-preenchida" style="width: <?= $percentagem ?>%;"></div>
+            </div>
+            <p class="doacao-percentagem" id="texto-percentagem"><?= $percentagem ?>% do objetivo atingido</p>
