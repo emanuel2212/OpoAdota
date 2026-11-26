@@ -10,3 +10,16 @@ $titulo = SITE_NOME . ' | Início';
 $destaques = listar_animais($ligacao, 2);          // 2 primeiros animais
 $ultimos_perdidos = listar_perdidos($ligacao, 2);  // 2 mais recentes
 $completo = false;
+
+include __DIR__ . '/includes/header.php';
+?>
+
+  <main>
+  <section class="hero">
+    <h1>Um novo lar começa aqui</h1>
+    <p>A plataforma que junta adoção, doações e animais perdidos em Portugal — tudo num só lugar.</p>
+    <div class="hero-botoes">
+      <a href="adotar.php" class="btn-principal">Quero Adotar</a>
+      <a href="perdidos.php#reportar" class="btn-secundario">Reportar Animal Perdido</a>
+    </div>
+  </section>
