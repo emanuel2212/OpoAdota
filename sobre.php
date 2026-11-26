@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/includes/config.php';
+
 $pagina = 'sobre';
-$titulo = 'OPO Adota | Adotar, ajudar e reencontrar animais';
+$titulo = SITE_NOME . ' | Sobre Nós';
 include __DIR__ . '/includes/header.php';
 ?>
 
