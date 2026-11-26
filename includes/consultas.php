@@ -32,3 +32,11 @@ function listar_animais(PDO $ligacao, ?int $limite = null): array
     }
     return $animais;
 }
+
+function procurar_animal(PDO $ligacao, int $id): ?array
+{
+    $consulta = $ligacao->prepare(SQL_ANIMAIS . ' WHERE a.id = ?');
+    $consulta->execute([$id]);
+    $linha = $consulta->fetch(PDO::FETCH_ASSOC);
+    return $linha ? normalizar_animal($linha) : null;
+}
