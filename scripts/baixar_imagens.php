@@ -31,3 +31,16 @@ function url_gato(): ?string {
 function url_outro(string $palavra): string {
     return 'https://loremflickr.com/640/480/' . $palavra . '?lock=' . random_int(1, 99999);
 }
+
+// ficheiro => tipo
+$fotos = [
+    'img/animais/bolota.jpg' => 'cao',
+    'img/animais/mimi.jpg'   => 'gato',
+    'img/animais/rex.jpg'    => 'cao',
+    'img/animais/simba.jpg'  => 'gato',
+    'img/animais/nino.jpg'   => 'rabbit',
+    'img/animais/filipa.jpg' => 'cao',
+    'img/perdidos/toto.jpg'  => 'cao',
+    'img/perdidos/luna.jpg'  => 'gato',
+    'img/perdidos/piu.jpg'   => 'bird',
+];
