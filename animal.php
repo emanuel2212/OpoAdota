@@ -64,7 +64,7 @@ include __DIR__ . '/includes/header.php';
     <section>
       <div class="animal-detalhe">
         <div class="foto-grande">
-          <img src="<?= e(foto_ou_padrao($animal['foto'])) ?>" alt="Foto de <?= e($animal['nome']) ?>">
+          <img src="<?= e(foto_animal($animal)) ?>" alt="Foto de <?= e($animal['nome']) ?>">
         </div>
 
         <div>

@@ -1,7 +1,7 @@
 <?php /* Cartão de animal perdido. Espera $perdido e $completo (true = mostra contacto). */ ?>
         <div class="card">
           <div class="foto">
-            <img src="<?= e(foto_ou_padrao($perdido['foto'], 'img/perdidos/perdido2.avif')) ?>" alt="<?= e($perdido['nome']) ?>, animal perdido visto em <?= e($perdido['local']) ?>">
+            <img src="<?= e(foto_perdido($perdido)) ?>" alt="<?= e($perdido['nome']) ?>, animal perdido visto em <?= e($perdido['local']) ?>">
           </div>
           <div class="info">
             <span class="tag urgente">Perdido</span>
