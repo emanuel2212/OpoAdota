@@ -85,18 +85,18 @@ ON DUPLICATE KEY UPDATE `nome` = VALUES(`nome`), `classe` = VALUES(`classe`);
 INSERT INTO `animais`
   (`id`, `nome`, `especie_id`, `idade_meses`, `localizacao`, `porte`, `descricao`, `vacinado`, `esterilizado`, `foto`, `objetivo`, `angariado`)
 VALUES
-  (1, 'Bolota', 1, 24, 'Porto',             'Médio',   'Cão simpático e brincalhão, à procura de uma família com espaço para correr.',   1, 1, 'https://loremflickr.com/640/480/dog?lock=11', 300.00, 120.00),
-  (2, 'Mimi',   2,  8, 'Gaia',              'Pequeno', 'Gatinha curiosa e carinhosa, ideal para apartamento.',                          1, 0, 'https://loremflickr.com/640/480/cat?lock=12', 150.00,  40.00),
-  (3, 'Rex',    1, 60, 'Matosinhos',        'Grande',  'Cão calmo e leal, ótimo companheiro para passeios longos.',                     1, 1, 'https://loremflickr.com/640/480/dog?lock=13', 300.00, 210.00),
-  (4, 'Simba',  2, 36, 'Vila do Conde',     'Médio',   'Gato independente e tranquilo, gosta de sol e de colo.',                        1, 1, 'https://loremflickr.com/640/480/cat?lock=14', 200.00,   0.00),
-  (5, 'Nino',   3, 12, 'Braga',             'Pequeno', 'Coelho meigo e sociável, precisa de espaço e de companhia.',                    0, 0, 'https://loremflickr.com/640/480/rabbit?lock=15', 100.00,  25.00),
-  (6, 'Filipa', 1, 48, 'Vila Nova de Gaia', 'Médio',   'Cadela energética e muito sociável com crianças e outros animais.',             1, 1, 'https://loremflickr.com/640/480/dog?lock=16', 250.00,  90.00)
+  (1, 'Bolota', 1, 24, 'Porto',             'Médio',   'Cão simpático e brincalhão, à procura de uma família com espaço para correr.',   1, 1, 'https://images.dog.ceo/breeds/kelpie/n02105412_2454.jpg', 300.00, 120.00),
+  (2, 'Mimi',   2,  8, 'Gaia',              'Pequeno', 'Gatinha curiosa e carinhosa, ideal para apartamento.',                          1, 0, 'https://cdn2.thecatapi.com/images/dfn.jpg', 150.00,  40.00),
+  (3, 'Rex',    1, 60, 'Matosinhos',        'Grande',  'Cão calmo e leal, ótimo companheiro para passeios longos.',                     1, 1, 'https://images.dog.ceo/breeds/dane-great/n02109047_282.jpg', 300.00, 210.00),
+  (4, 'Simba',  2, 36, 'Vila do Conde',     'Médio',   'Gato independente e tranquilo, gosta de sol e de colo.',                        1, 1, 'https://cdn2.thecatapi.com/images/e7u.jpg', 200.00,   0.00),
+  (5, 'Nino',   3, 12, 'Braga',             'Pequeno', 'Coelho meigo e sociável, precisa de espaço e de companhia.',                    0, 0, 'https://commons.wikimedia.org/wiki/Special:FilePath/Oryctolagus_cuniculus_Tasmania_2.jpg?width=640', 100.00,  25.00),
+  (6, 'Filipa', 1, 48, 'Vila Nova de Gaia', 'Médio',   'Cadela energética e muito sociável com crianças e outros animais.',             1, 1, 'https://images.dog.ceo/breeds/bluetick/n02088632_2060.jpg', 250.00,  90.00)
 ON DUPLICATE KEY UPDATE `foto` = VALUES(`foto`);
 
 INSERT INTO `perdidos` (`id`, `nome`, `localizacao`, `data_visto`, `contacto`, `foto`) VALUES
-  (1, 'Toto', 'Vila Nova de Gaia', DATE_SUB(CURDATE(), INTERVAL 2 DAY), '912 345 678', 'https://loremflickr.com/640/480/dog?lock=21'),
-  (2, 'Luna', 'Porto (Bonfim)',    DATE_SUB(CURDATE(), INTERVAL 5 DAY), '913 222 111', 'https://loremflickr.com/640/480/cat?lock=22'),
-  (3, 'Piu',  'Matosinhos',        DATE_SUB(CURDATE(), INTERVAL 7 DAY), '916 789 234', 'https://loremflickr.com/640/480/bird?lock=23')
+  (1, 'Toto', 'Vila Nova de Gaia', DATE_SUB(CURDATE(), INTERVAL 2 DAY), '912 345 678', 'https://images.dog.ceo/breeds/schipperke/n02104365_1837.jpg'),
+  (2, 'Luna', 'Porto (Bonfim)',    DATE_SUB(CURDATE(), INTERVAL 5 DAY), '913 222 111', 'https://cdn2.thecatapi.com/images/b76.jpg'),
+  (3, 'Piu',  'Matosinhos',        DATE_SUB(CURDATE(), INTERVAL 7 DAY), '916 789 234', 'https://images.dog.ceo/breeds/maltese/n02085936_1556.jpg')
 ON DUPLICATE KEY UPDATE `foto` = VALUES(`foto`);
 
 -- 4. Consultas de exemplo (SELECT com colunas explícitas, WHERE e ORDER BY)
